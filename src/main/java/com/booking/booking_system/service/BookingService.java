@@ -10,6 +10,7 @@ import com.booking.booking_system.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class BookingService {
@@ -23,6 +24,13 @@ public class BookingService {
         this.bookingRepository = bookingRepository;
     }
 
+    public List<BookingDTO> getBookings() {
+        return bookingRepository.findAll()
+                .stream()
+                .map(this::toDTO)
+                .collect(Collectors.toList());
+    }
+
     public BookingDTO roomBooking(BookingDTO dto) {
         User user = userRepository.findById(dto.getUserId())
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -33,8 +41,14 @@ public class BookingService {
         if (!conflicts.isEmpty()) {
             throw new RuntimeException("Room is already booked");
         }
+        Booking booking = new Booking();
+        booking.setUser(user);
+        booking.setRoom(room);
+        booking.setCheckInTime(dto.getCheckInTime());
+        booking.setCheckOutTime(dto.getCheckOutTime());
+        Booking saved = bookingRepository.save(booking);
 
-        return dto;
+        return toDTO(saved);
     }
     public BookingDTO toDTO(Booking booking){
         BookingDTO dto = new BookingDTO();

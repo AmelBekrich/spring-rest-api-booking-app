@@ -14,7 +14,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public List<UserDTO> getAllUsers() {
+    public List<UserDTO> getUsers() {
         return userRepository.findAll()
                 .stream()
                 .map(this::toDTO)

@@ -16,8 +16,8 @@ public class UserController {
     }
 
     @GetMapping
-    public List<UserDTO> getAllUsers() {
-        return userService.getAllUsers();
+    public List<UserDTO> getUsers() {
+        return userService.getUsers();
     }
 
     @PostMapping
